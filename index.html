@@ -4,149 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projeção BACEN FGV Área 2</title>
+<meta name="claude:search" content="Site com a projeção de pesos da prova do Banco Central (Auditor, Área 2 Economia e Finanças) aplicada pela FGV. Um gráfico de rosca clicável mostra o peso de cada matéria; ao clicar numa fatia, abre outro gráfico com os subtópicos e seus pesos. Visual editorial em tons de creme e areia, com tabelas de confiança e justificativa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#d7c1a9">
 <style>
-/* VOICE work, calm and exact: a study planner read in seconds
-   IDEA a central-bank statistical bulletin: one big figure, fine rules, numbers aligned
-   PICTURE a large donut of exam weight that drills into each subject's own donut
-   COLOUR white / near-black ink, ten clear category hues; subtopics use tints of their parent
-   TYPE Schibsted Grotesk 800 for titles and figures, 400/500 for text
-   LAYOUT title across the top; donut left, ranked legend right; detail table below; phone stacks title, donut, legend */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#121316,#eceef1);--mut:light-dark(#5d6270,#9aa0ab);--rule:light-dark(#e6e7ea,#26282d);--soft:light-dark(#f5f6f8,#17191c);--acc:light-dark(#1f4bff,#6f8bff)}
+/* VOICE calm, warm and unhurried: a study journal you want to open
+   IDEA editorial quiet-luxury: cream paper, sand tones, serif display, tiny tracked capitals
+   PICTURE a large donut of exam weight in earth tones that drills into each subject
+   COLOUR cream paper / warm ink, sand accent (#D7C1A9), ten earthy category hues; subtopics are tints of their parent
+   TYPE Cormorant Garamond for titles and figures, Jost for text and uppercase labels
+   LAYOUT announcement bar, wordmark nav, editorial title; donut left, ranked legend right; detail table below */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1ea,#1b1815);--ink:light-dark(#2b2520,#eee6da);--mut:light-dark(#7d7064,#a99c8e);
+--rule:light-dark(#e2d6c7,#38312b);--soft:light-dark(#eee5d9,#25211d);--sand:#d7c1a9;
+--acc:light-dark(#8a6448,#d7c1a9);--ok:#6f8a5a;--mid:#c9a35b;--bad:#b4553f;
+--serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;--sans:"Jost",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.ctr b,.leg .pc,.sumg div b:first-child,.f,h1,h2{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+b,strong{font-weight:500}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-header{padding-top:clamp(28px,5vw,64px);padding-bottom:8px}
-h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:18ch}
-.lead{color:var(--mut);max-width:62ch;margin:0;font-size:17px}
-.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 0;min-height:44px}
-.crumb button{font:inherit;font-weight:500;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
-.crumb button:hover{border-color:var(--ink)}
-.crumb button:focus-visible,.leg button:focus-visible,path:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.crumb span{color:var(--mut)}
-.crumb a.bk{font-weight:500;border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:9px 16px;text-decoration:none}
-.crumb a.bk:hover{border-color:var(--ink)}
-.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:16px 0 40px;border-bottom:1px solid var(--rule)}
+a{color:inherit}
+/* announcement bar + nav */
+.ann{background:var(--sand);color:#2b2520;text-align:center;font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 16px}
+.site{border-bottom:1px solid var(--rule)}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.brand{font:500 22px/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand small{font:400 10px var(--sans);letter-spacing:.18em;color:var(--mut);margin-left:10px}
+.site ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(14px,3vw,32px)}
+.site ul a{font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:12px 0;display:inline-block;border-bottom:1px solid transparent}
+.site ul a:hover{border-bottom-color:currentColor}
+/* hero */
+header.wrap{padding-top:clamp(36px,6vw,84px);padding-bottom:8px}
+.eyebrow{font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:0 0 16px}
+h1{font:400 clamp(38px,5.6vw,68px)/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance;max-width:16ch}
+.lead{color:var(--mut);max-width:60ch;margin:0;font-size:17px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:28px 0 0;min-height:44px}
+.crumb button,.crumb a.bk,.pn a{font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);border-radius:0;padding:13px 22px;min-height:44px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.crumb button:hover,.crumb a.bk:hover,.pn a:hover{background:var(--ink);color:var(--bg)}
+.crumb button:focus-visible,.leg button:focus-visible,path:focus-visible,a:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.crumb span{color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:24px 0 56px;border-bottom:1px solid var(--rule)}
 .fig{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;margin:0 auto}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:0 30%}
-.ctr b{display:block;font-weight:800;font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.02em}
-.ctr small{display:block;color:var(--mut);font-size:14px;margin-top:8px;line-height:1.3}
-path.sl{cursor:pointer;stroke:var(--bg);stroke-width:2;transition:opacity .2s,transform .2s}
-.dim path.sl{opacity:.35}
+.ctr b{display:block;font:200 clamp(40px,7vw,68px)/1 var(--sans);letter-spacing:-.02em}
+.ctr small{display:block;color:var(--mut);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:10px;line-height:1.5}
+path.sl{cursor:pointer;stroke:var(--bg);stroke-width:2.5;transition:opacity .3s,transform .3s}
+.dim path.sl{opacity:.3}
 .dim path.sl.on{opacity:1}
-svg text{font:700 13px "Schibsted Grotesk",sans-serif;fill:#fff;pointer-events:none}
-.enter{animation:in .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes in{from{opacity:0;transform:scale(.92) rotate(-8deg)}to{opacity:1;transform:none}}
+svg text{font:400 13px "Jost",sans-serif;fill:#fff;pointer-events:none}
+.enter{animation:in .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:scale(.94) rotate(-6deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.enter{animation:none}path.sl{transition:none}}
-.leg h2{font-size:20px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
-.leg p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.leg h2{font:400 30px/1.1 var(--serif);margin:0 0 6px}
+.leg p{margin:0 0 18px;color:var(--mut);font-size:15px}
 .leg ol{list-style:none;margin:0;padding:0}
 .leg li{border-top:1px solid var(--rule)}
 .leg li:last-child{border-bottom:1px solid var(--rule)}
-.leg button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 4px;min-height:44px;cursor:pointer}
+.leg button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:12px 6px;min-height:48px;cursor:pointer;transition:background .2s}
 .leg button:hover,.leg button.on{background:var(--soft)}
-.leg .sw{width:12px;height:12px;border-radius:3px}
-.leg .nm{line-height:1.3}
-.leg .bar{display:block;height:3px;border-radius:2px;margin-top:6px;background:var(--rule)}
-.leg .bar i{display:block;height:100%;border-radius:2px}
-.leg .pc{font-weight:700;white-space:nowrap}
+.leg .sw{width:10px;height:10px;border-radius:50%}
+.leg .nm{line-height:1.35;font-weight:400}
+.leg .bar{display:block;height:2px;margin-top:7px;background:var(--rule)}
+.leg .bar i{display:block;height:100%}
+.leg .pc{font:300 17px var(--sans);white-space:nowrap}
 .leg.static button{cursor:default}
-section.det{padding:36px 0 8px}
-section.det h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
-section.det>p{color:var(--mut);margin:0 0 18px;max-width:70ch}
+section.det{padding:56px 0 16px}
+section.det h2{font:400 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0 0 8px}
+section.det>p{color:var(--mut);margin:0 0 24px;max-width:70ch}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{font-weight:500;color:var(--mut);text-align:left;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--ink)}
-td{padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:400;color:var(--mut);text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--ink)}
+td{padding:14px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
-.cf{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--rule)}
-.cf.Alta{background:color-mix(in srgb,#00a86b 16%,transparent);border-color:transparent}
-.cf.Média{background:color-mix(in srgb,#f2b705 20%,transparent);border-color:transparent}
-.cf.Baixa{background:color-mix(in srgb,#e5484d 16%,transparent);border-color:transparent}
-tr.go{cursor:pointer}
-tr.go:hover td{background:var(--soft)}
-
-.v-les header>.lead,.v-les #crumb{}
+.cf{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;white-space:nowrap;border:1px solid currentColor}
+.cf.Alta{color:var(--ok)}
+.cf.Média{color:light-dark(#9a7a34,var(--mid))}
+.cf.Baixa{color:var(--bad)}
+tr.go,tr.go2{cursor:pointer}
+tr.go:hover td,tr.go2:hover td{background:var(--soft)}
+/* lesson */
 body.v-les .main,body.v-les #det,body.v-les header{display:none}
-#les{display:none;padding-bottom:24px}
+#les{display:none;padding-bottom:32px}
 body.v-les #les{display:block}
 .les{max-width:820px}
-.les .top{padding-top:clamp(24px,4vw,48px)}
-.les h1{max-width:none;font-size:clamp(30px,4.2vw,46px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-.chip{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--soft);white-space:nowrap}
-.chip b{font-weight:700}
-.les .why0{color:var(--mut);margin:6px 0 0}
-.les h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:40px 0 10px;line-height:1.2}
+.les .top{padding-top:clamp(28px,5vw,60px)}
+.les .top .crumb{margin:0 0 22px}
+.les h1{max-width:none;font-size:clamp(34px,4.8vw,56px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px;align-items:center}
+.chip{font-size:13px;padding:5px 12px;background:var(--soft);white-space:nowrap}
+.chip b{font-weight:500}
+.les .why0{color:var(--mut);margin:10px 0 0}
+.les h2{font:400 clamp(28px,3.2vw,36px)/1.15 var(--serif);margin:48px 0 12px}
 .les p,.les li{font-size:17px;max-width:70ch}
 .les ul{padding-left:1.2em}
-.les li{margin:4px 0}
-mark{background:linear-gradient(transparent 52%,light-dark(#ffe45c,#7a6400) 52%);color:inherit;padding:0 1px}
-.hot,.trap,.box{border-radius:14px;padding:16px 18px;margin:18px 0}
-.hot{background:color-mix(in srgb,var(--pc) 12%,var(--bg))}
-.trap{background:color-mix(in srgb,#e5484d 11%,var(--bg))}
+.les li{margin:5px 0}
+mark{background:linear-gradient(transparent 55%,light-dark(#e8d6bf,#5a4632) 55%);color:inherit;padding:0 1px}
+.hot,.trap,.box{padding:20px 22px;margin:22px 0}
+.hot{background:color-mix(in srgb,var(--pc) 13%,var(--bg));border-left:2px solid var(--pc)}
+.trap{background:color-mix(in srgb,var(--bad) 11%,var(--bg));border-left:2px solid var(--bad)}
 .box{background:var(--soft)}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:6px;background:var(--bg)}
+.tag{display:inline-block;font-size:10px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;margin-bottom:8px;background:var(--bg)}
 .hot p,.trap p{margin:4px 0}
-.f{font:600 18px/1.5 "Schibsted Grotesk",sans-serif;background:var(--soft);border-radius:12px;padding:14px 18px;margin:16px 0;overflow-x:auto;white-space:nowrap}
-.f small{display:block;font-weight:400;font-size:14px;color:var(--mut);white-space:normal}
-figure{margin:22px 0}
-.svgw{background:var(--soft);border-radius:14px;padding:12px}
-.svgw svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;font-family:"Schibsted Grotesk",sans-serif}
-.svgw .ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.f{font:500 21px/1.5 var(--serif);background:var(--soft);padding:16px 20px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+.f small{display:block;font:300 14px var(--sans);color:var(--mut);white-space:normal}
+figure{margin:26px 0}
+.svgw{background:var(--soft);padding:16px}
+.svgw svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;font-family:"Jost",sans-serif}
+.svgw .ax{stroke:var(--ink);stroke-width:1.4;fill:none}
 .svgw .c1{stroke:var(--pc);stroke-width:3;fill:none}
-.svgw .c2{stroke:#e5484d;stroke-width:3;fill:none}
+.svgw .c2{stroke:var(--bad);stroke-width:3;fill:none}
 .svgw .c3{stroke:var(--mut);stroke-width:2;fill:none;stroke-dasharray:5 4}
 .svgw .fl1{fill:color-mix(in srgb,var(--pc) 22%,transparent)}
 .svgw text{fill:var(--ink);font-size:14px}
 .svgw text.m{fill:var(--mut);font-size:13px}
-figcaption{color:var(--mut);font-size:14px;margin-top:8px}
-.steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:18px 0}
-.steps div{flex:1 1 140px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.35;position:relative}
-.steps div b{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-bottom:2px}
-.steps i{align-self:center;font-style:normal;color:var(--mut);font-size:20px}
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0}
-.cmp>div{border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
-.cmp h3{margin:0 0 6px;font-size:17px}
+figcaption{color:var(--mut);font-size:13px;margin-top:10px;font-style:italic}
+.steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:20px 0}
+.steps div{flex:1 1 140px;background:var(--soft);padding:14px 16px;font-size:15px;line-height:1.4;position:relative}
+.steps div b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:400;margin-bottom:4px}
+.steps i{align-self:center;font-style:normal;color:var(--mut);font-size:18px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
+.cmp>div{border:1px solid var(--rule);padding:18px 20px}
+.cmp h3{margin:0 0 8px;font:500 22px/1.2 var(--serif)}
 .cmp ul{margin:0;padding-left:1.1em}
 .cmp li{font-size:15px}
-.les table{font-size:15px;margin:16px 0}
-.qz{border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:22px 0}
-.qz .tag{background:var(--soft)}
+.les table{font-size:15px;margin:18px 0}
+.qz{border:1px solid var(--ink);padding:20px 22px;margin:28px 0}
+.qz .tag{background:var(--sand);color:#2b2520}
 .qz ol{list-style:upper-alpha;padding-left:1.4em}
-.qz li{cursor:pointer;border-radius:8px;padding:6px 8px;font-size:16px}
+.qz li{cursor:pointer;padding:7px 10px;font-size:16px;transition:background .2s}
 .qz li:hover{background:var(--soft)}
-.qz li.ok{background:color-mix(in srgb,#00a86b 20%,var(--bg))}
-.qz li.no{background:color-mix(in srgb,#e5484d 18%,var(--bg))}
+.qz li.ok{background:color-mix(in srgb,var(--ok) 22%,var(--bg))}
+.qz li.no{background:color-mix(in srgb,var(--bad) 18%,var(--bg))}
 .qz .ex{display:none;color:var(--mut);font-size:15px}
 .qz.done .ex{display:block}
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;text-decoration:none;color:#fff;background:var(--pc);border-radius:18px;padding:22px 24px;margin:44px 0 16px}
-.card.lt{color:#121316}
-.card b{display:block;font-size:22px;font-weight:800;line-height:1.15}
-.card span{font-size:15px;opacity:.9}
-.card em{font-style:normal;font-size:30px}
-.card:hover{filter:brightness(1.05)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;text-decoration:none;color:#fff;background:var(--pc);padding:28px 30px;margin:52px 0 18px;transition:filter .2s}
+.card.lt{color:#2b2520}
+.card b{display:block;font:400 30px/1.1 var(--serif);margin-bottom:4px}
+.card span{font-size:14px;opacity:.9}
+.card em{font-style:normal;font-size:26px}
+.card:hover{filter:brightness(1.06)}
 .pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:8px 0 0}
-.pn a{color:var(--ink);font-size:15px;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:10px 16px}
-.pn a:hover{border-color:var(--ink)}
-.sumg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
-.sumg div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.45}
-.sumg div b:first-child{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.sumg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
+.sumg div{background:var(--soft);padding:18px 20px;font-size:16px;line-height:1.5}
+.sumg div b:first-child{display:block;font:200 28px/1 var(--sans);color:var(--acc);margin-bottom:8px}
 .prep{padding:40px 0;color:var(--mut)}
-tr.go2{cursor:pointer}
-tr.go2:hover td{background:var(--soft)}
-footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
-footer a{color:var(--ink)}
-@media(max-width:700px){.main{grid-template-columns:minmax(0,1fr)}.fig{max-width:440px}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.why{display:block;text-align:left}.stack td.why::before{display:block}}
+footer{margin-top:40px;background:var(--soft);padding:44px 0 56px;color:var(--mut);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
+footer .brand{display:block;margin-bottom:14px;color:var(--ink)}
+footer p{max-width:72ch}
+footer a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:15px 26px;white-space:nowrap}
+footer a.btn:hover{background:var(--acc)}
+@media(max-width:700px){.main{grid-template-columns:minmax(0,1fr)}.fig{max-width:440px}footer .wrap{grid-template-columns:minmax(0,1fr)}.brand small{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.stack td.why{display:block;text-align:left}.stack td.why::before{display:block}}
 </style>
 </head>
 <body>
+<div class="ann">Projeção FGV · edital previsto até 30/12/2026</div>
+<div class="site"><div class="wrap"><a class="brand" href="#">BACEN<small>Auditor · Área 2</small></a><ul><li><a href="#">Matérias</a></li><li><a href="https://claude.ai/artifact/EhvbcCXjdfzbrz1tQqtwWW">Análise completa</a></li></ul></div></div>
 <header class="wrap">
+  <p class="eyebrow">Economia e Finanças · Banca FGV</p>
   <h1 id="ttl">Onde estão os pontos da prova BACEN pela FGV</h1>
   <p class="lead" id="lead">Projeção do peso de cada matéria na prova objetiva de Auditor, Área 2 (Economia e Finanças). Clique numa fatia para ver os subtópicos.</p>
   <nav class="crumb" id="crumb" aria-label="Navegação"></nav>
@@ -159,15 +181,16 @@ footer a{color:var(--ink)}
   <section class="det" id="det"></section>
   <article id="les" class="les"></article>
 </main>
-<footer class="wrap">
+<footer>
+  <div class="wrap"><div><span class="brand">BACEN</span>
   <p>Projeção de 8/12/2026. O edital da FGV está previsto até 30/12/2026; as quantidades oficiais substituem estes números. Base: prova BACEN 2024 (Cebraspe), classificada item a item, e provas FGV da CVM 2024, STN 2024, TJMT, Senado 2022 e do exame de qualificação do BCB de 2025. Pesos de Português, Direito Administrativo e SFN dentro da matéria são estimativas de menor confiança.</p>
-  <p><a href="https://claude.ai/artifact/EhvbcCXjdfzbrz1tQqtwWW">Ler a análise completa com fontes</a></p>
+  </div><a class="btn" href="https://claude.ai/artifact/EhvbcCXjdfzbrz1tQqtwWW">Ler a análise completa</a></div>
 </footer>
 <script>window.C={};</script><script src="c/macro.js"></script><script src="c/financas.js"></script><script src="c/estatistica.js"></script><script src="c/cosif.js"></script><script src="c/micro.js"></script><script src="c/fundamentos.js"></script><script src="c/logica.js"></script><script src="c/portugues.js"></script><script src="c/direito.js"></script><script src="c/sfn.js"></script>
 <script>
 {
 const D=[
-{id:"macro",n:"Macroeconomia",p:15,y:"15,0%",r:"13–17%",c:"Alta",col:"#1f4bff",s:[
+{id:"macro",n:"Macroeconomia",p:15,y:"15,0%",r:"13–17%",c:"Alta",col:"#8c5a3c",s:[
 ["Câmbio: PPC, paridade de juros, Marshall-Lerner, regimes",18,4,"Alta","Maior bloco de 2024 e presente em 3 de 4 provas FGV"],
 ["Política monetária: instrumentos, Selic, moeda",15,2,"Alta","Tema-núcleo do BCB; STN 2024 cobrou M1, liquidez e metas"],
 ["IS-LM-BP, Mundell-Fleming, trindade impossível",12,2,"Alta","Senado e STN cobraram"],
@@ -178,7 +201,7 @@ const D=[
 ["Crescimento: Harrod-Domar, Solow",6,1,"Média","Uma questão por prova, com cálculo"],
 ["Macroprudencial e Basileia",5,1,"Média","Tema do BCB"],
 ["Modelo clássico",2,1,"Baixa","Base teórica; em 2024 caiu junto com câmbio flutuante (TQM)"]]},
-{id:"financas",n:"Finanças",p:15,y:"15,0%",r:"13–17%",c:"Alta",col:"#00a86b",s:[
+{id:"financas",n:"Finanças",p:15,y:"15,0%",r:"13–17%",c:"Alta",col:"#5f6b47",s:[
 ["Carteiras: Markowitz, CAPM, APT",16,3,"Alta","2024, CVM e STN cobraram"],
 ["Renda fixa e títulos públicos",14,3,"Alta","STN cobrou LTN, NTN-F, LFT e NTN-B"],
 ["Derivativos: opções, futuros, swaps",14,1,"Média","Sobe com a FGV: swap DI x Pré, futuros, delta-gama"],
@@ -187,7 +210,7 @@ const D=[
 ["Eficiência, comportamental, ESG, fundos",12,4,"Média","FGV gosta de ESG e greenwashing"],
 ["Duration, convexidade, imunização",10,1,"Alta","CVM cobrou"],
 ["VaR e risco de mercado",10,1,"Alta","CVM e STN cobraram"]]},
-{id:"portugues",n:"Língua Portuguesa",p:15,y:"20,8%",r:"12–20%",c:"Média",col:"#ff6b4a",s:[
+{id:"portugues",n:"Língua Portuguesa",p:15,y:"20,8%",r:"12–20%",c:"Média",col:"#c0785a",s:[
 ["Interpretação e reescritura",35,null,"Média","Maior parte das questões FGV de Português"],
 ["Concordância",15,null,"Média","Tema gramatical mais frequente na FGV"],
 ["Pontuação",12,null,"Média","Segundo tema gramatical na FGV"],
@@ -195,7 +218,7 @@ const D=[
 ["Semântica",10,null,"Baixa","Sinonímia, polissemia, ambiguidade"],
 ["Regência e crase",8,null,"Baixa","Cobrado em reescritura"],
 ["Ortografia, acentuação e classes",8,null,"Baixa","Raramente isolado"]]},
-{id:"estatistica",n:"Estatística e Econometria",p:10,y:"10,0%",r:"8–12%",c:"Alta",col:"#8b5cf6",s:[
+{id:"estatistica",n:"Estatística e Econometria",p:10,y:"10,0%",r:"8–12%",c:"Alta",col:"#6b5b73",s:[
 ["Estimação: viés, consistência, MV, momentos",22,5,"Alta","Maior bloco de 2024; CVM cobrou MV"],
 ["Séries temporais: AR, MA, ARIMA",18,2,"Alta","CVM teve 2 questões de cálculo"],
 ["Intervalos de confiança e testes",15,0,"Média","Sobe com a FGV: erro tipo II na CVM"],
@@ -204,7 +227,7 @@ const D=[
 ["Dados em painel",8,2,"Média","Cebraspe cobrou 2; FGV pouco"],
 ["VAR, ARCH, GARCH",6,1,"Média","Conceitual"],
 ["Distribuições conjuntas e momentos",6,0,"Baixa","Base para os demais"]]},
-{id:"cosif",n:"COSIF",p:10,y:"10,0%",r:"8–12%",c:"Alta",col:"#f2b705",s:[
+{id:"cosif",n:"COSIF",p:10,y:"10,0%",r:"8–12%",c:"Alta",col:"#c9a35b",s:[
 ["Instrumentos financeiros (Res. 4.966)",22,3,"Alta","Norma em vigor desde 2025; maior bloco de 2024"],
 ["Crédito e perdas esperadas",15,1,"Alta","Centro da 4.966; CVM cobrou CPC 48"],
 ["PL, demonstrações, conglomerado",14,2,"Média","2024 e exame FGV do BCB"],
@@ -215,7 +238,7 @@ const D=[
 ["Auditoria e comitê (Res. 4.910)",7,1,"Média","Discursiva do exame FGV do BCB"],
 ["Arrendamento mercantil",4,0,"Baixa","Mudança de 2025"],
 ["Consórcio e liquidação extrajudicial",4,1,"Baixa","Nicho; 1 item de consórcio em 2024"]]},
-{id:"micro",n:"Microeconomia",p:9,y:"8,3%",r:"8–11%",c:"Alta",col:"#0ea5b7",s:[
+{id:"micro",n:"Microeconomia",p:9,y:"8,3%",r:"8–11%",c:"Alta",col:"#4e7076",s:[
 ["Estruturas de mercado e monopólio",18,0,"Média","Em 4 de 4 provas FGV; zero em 2024"],
 ["Teoria do consumidor",15,1,"Alta","Em todas as provas FGV"],
 ["Teoria dos jogos",15,2,"Alta","2024 e 3 de 4 provas FGV"],
@@ -224,7 +247,7 @@ const D=[
 ["Externalidades e bens públicos",10,0,"Média","Em 4 de 4 provas FGV"],
 ["Equilíbrio geral e bem-estar",10,2,"Média","2024, STN e Senado"],
 ["Comportamental e risco",8,2,"Média","Vieses e utilidade esperada"]]},
-{id:"fundamentos",n:"Fundamentos de Micro e Macro",p:8,y:"8,3%",r:"6–9%",c:"Média",col:"#e5487d",s:[
+{id:"fundamentos",n:"Fundamentos de Micro e Macro",p:8,y:"8,3%",r:"6–9%",c:"Média",col:"#b07a82",s:[
 ["Oferta, demanda e equilíbrio",22,2,"Alta","Base de toda prova FGV"],
 ["Contas nacionais",20,3,"Alta","3 itens em 2024; TJMT cobrou"],
 ["Moeda e multiplicador",15,0,"Média","STN cobrou M1 e liquidez"],
@@ -232,7 +255,7 @@ const D=[
 ["Elasticidades",12,0,"Média","TJMT cobrou"],
 ["Índices de preços e inflação",8,3,"Média","3 itens em 2024"],
 ["Conceitos e fronteira de possibilidades",8,2,"Média","2 itens em 2024"]]},
-{id:"logica",n:"Lógica, Estatística e RLQ",p:8,y:"8,3%",r:"6–10%",c:"Média",col:"#6b7a8f",s:[
+{id:"logica",n:"Lógica, Estatística e RLQ",p:8,y:"8,3%",r:"6–10%",c:"Média",col:"#7e8a8e",s:[
 ["Probabilidade",25,3,"Alta","Cerca de 36% das questões FGV de Estatística"],
 ["Variáveis aleatórias e distribuições",20,4,"Alta","Binomial, Poisson, normal"],
 ["Estatística descritiva",20,3,"Alta","Média, quantis, dispersão"],
@@ -240,7 +263,7 @@ const D=[
 ["Análise combinatória",10,0,"Média","Frequente na FGV"],
 ["Argumentos e quantificadores",5,0,"Baixa","Pouco cobrado"],
 ["Conjuntos, matrizes, sistemas",5,0,"Baixa","Depende do edital"]]},
-{id:"direito",n:"Direito Administrativo e Ética",p:6,y:"4,2%",r:"4–8%",c:"Baixa",col:"#a3b81f",s:[
+{id:"direito",n:"Direito Administrativo e Ética",p:6,y:"4,2%",r:"4–8%",c:"Baixa",col:"#a3a56e",s:[
 ["Atos administrativos",22,null,"Baixa","Tema mais cobrado do bloco"],
 ["Poderes administrativos",15,null,"Baixa",""],
 ["Improbidade",15,null,"Baixa",""],
@@ -248,7 +271,7 @@ const D=[
 ["Organização e autarquias",13,null,"Baixa","O BCB é autarquia"],
 ["Princípios",10,null,"Baixa",""],
 ["LAI, LGPD, ética e conflito de interesses",10,null,"Baixa","Novos no seu conteúdo"]]},
-{id:"sfn",n:"SFN e SPB",p:4,y:"0%",r:"0–6%",c:"Baixa",col:"#c47b2b",s:[
+{id:"sfn",n:"SFN e SPB",p:4,y:"0%",r:"0–6%",c:"Baixa",col:"#9a7b5b",s:[
 ["Estrutura do SFN e Lei 4.595",40,null,"Baixa","Cobrada no exame FGV do BCB"],
 ["SPB, arranjos e Pix",35,null,"Baixa","Tema atual do BCB"],
 ["Basileia I, II e III",25,null,"Baixa","Também aparece em Macro"]]}
@@ -259,9 +282,9 @@ const pf=v=>(Math.round(v*10)/10).toLocaleString("pt-BR")+"%";
 const svg=$("pie"),fig=$("fig");
 let cur=null,hov=-1,anim=true;
 function items(){
-  if(!cur)return D.map(d=>({n:d.n,v:d.p,col:d.col,id:d.id,dark:/f2b705|a3b81f/.test(d.col)}));
+  if(!cur)return D.map(d=>({n:d.n,v:d.p,col:d.col,id:d.id,dark:/c9a35b|a3a56e/.test(d.col)}));
   const k=cur.s.length;
-  return cur.s.map((s,i)=>({n:s[0],v:s[1],col:`color-mix(in srgb, ${cur.col} ${Math.round(100-i*(62/Math.max(1,k-1)))}%, #fff)`,dark:i>k*0.55||/f2b705|a3b81f/.test(cur.col)}));
+  return cur.s.map((s,i)=>({n:s[0],v:s[1],col:`color-mix(in srgb, ${cur.col} ${Math.round(100-i*(62/Math.max(1,k-1)))}%, #f6f1ea)`,dark:i>k*0.55||/c9a35b|a3a56e/.test(cur.col)}));
 }
 function arc(cx,cy,R,r,a0,a1){
   const L=a1-a0>Math.PI?1:0,p=(a,rad)=>[cx+rad*Math.sin(a),cy-rad*Math.cos(a)];
@@ -275,7 +298,7 @@ function draw(){
   it.forEach((d,i)=>{
     const a1=a+d.v/tot*2*Math.PI;
     out+=`<path class="sl${i===hov?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(d.n)}: ${pf(d.v)}" d="${arc(cx,cy,R,r,a,a1)}" style="fill:${d.col}"/>`;
-    if((a1-a)*R>34){const m=(a+a1)/2,rr=(R+r)/2;out+=`<text x="${cx+rr*Math.sin(m)}" y="${cy-rr*Math.cos(m)+4.5}" text-anchor="middle"${d.dark?' style="fill:#121316"':""}>${pf(d.v)}</text>`;}
+    if((a1-a)*R>34){const m=(a+a1)/2,rr=(R+r)/2;out+=`<text x="${cx+rr*Math.sin(m)}" y="${cy-rr*Math.cos(m)+4.5}" text-anchor="middle"${d.dark?' style="fill:#2b2520"':""}>${pf(d.v)}</text>`;}
     a=a1;
   });
   svg.innerHTML=`<g class="${anim?"enter":""}" style="transform-origin:${cx}px ${cy}px">${out}</g>`;
@@ -313,7 +336,7 @@ function render(){hov=-1;anim=true;crumb();legend();detail();draw()}
 function route(){const h=location.hash.slice(1);const m=h.match(/^(a|r)-([a-z]+)-(\d+)$/);
   if(m){const d=D.find(x=>x.id===m[2]);if(d&&d.s[+m[3]]){document.body.classList.add("v-les");lesson(m[1],d,+m[3]);scrollTo(0,0);return}}
   document.body.classList.remove("v-les");cur=D.find(d=>d.id===h)||null;render();scrollTo(0,0);}
-const LT=/f2b705|a3b81f/;
+const LT=/c9a35b|a3a56e/;
 function blk(b){switch(b[0]){
   case "p":return `<p>${b[1]}</p>`;
   case "hot":return `<div class="hot"><span class="tag">Alta chance de cair</span><p>${b[1]}</p></div>`;
