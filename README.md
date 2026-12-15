@@ -26,7 +26,7 @@ O site mostra um gráfico de rosca clicável com o peso projetado de cada matér
 └── README.md
 ```
 
-O site é estático: HTML, CSS e JavaScript puros, sem build e sem dependências. Todos os caminhos são relativos, então funciona tanto na raiz de um domínio quanto em `https://<usuario>.github.io/EstatisticaBACEN/`. As únicas chamadas externas são as fontes Cormorant Garamond e Jost do Google Fonts; sem internet, o navegador usa uma fonte de sistema.
+O site é estático: HTML, CSS e JavaScript puros, sem build e sem dependências. Todos os caminhos são relativos, então funciona tanto na raiz de um domínio quanto em `https://<usuario>.github.io/EstatisticaBACEN/`. A única chamada externa é a fonte Inter do Google Fonts; sem internet, o navegador usa uma fonte de sistema.
 
 Para ver localmente, basta abrir `index.html` no navegador, ou servir a pasta:
 

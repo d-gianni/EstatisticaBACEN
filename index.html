@@ -4,65 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projeção BACEN FGV Área 2</title>
-<meta name="claude:search" content="Site com a projeção de pesos da prova do Banco Central (Auditor, Área 2 Economia e Finanças) aplicada pela FGV. Um gráfico de rosca clicável mostra o peso de cada matéria; ao clicar numa fatia, abre outro gráfico com os subtópicos e seus pesos. Visual editorial em tons de creme e areia, com tabelas de confiança e justificativa.">
+<meta name="claude:search" content="Site com a projeção de pesos da prova do Banco Central (Auditor, Área 2 Economia e Finanças) aplicada pela FGV. Um gráfico de rosca clicável mostra o peso de cada matéria; ao clicar numa fatia, abre outro gráfico com os subtópicos e seus pesos. Visual editorial em tons de creme e areia, com a fonte Inter, com tabelas de confiança e justificativa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#d7c1a9">
 <style>
 /* VOICE calm, warm and unhurried: a study journal you want to open
    IDEA editorial quiet-luxury: cream paper, sand tones, serif display, tiny tracked capitals
    PICTURE a large donut of exam weight in earth tones that drills into each subject
    COLOUR cream paper / warm ink, sand accent (#D7C1A9), ten earthy category hues; subtopics are tints of their parent
-   TYPE Cormorant Garamond for titles and figures, Jost for text and uppercase labels
+   TYPE Inter throughout, chosen for reading: open shapes, tall x-height, clear figures
    LAYOUT announcement bar, wordmark nav, editorial title; donut left, ranked legend right; detail table below */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f1ea,#1b1815);--ink:light-dark(#2b2520,#eee6da);--mut:light-dark(#7d7064,#a99c8e);
+--bg:light-dark(#f6f1ea,#1b1815);--ink:light-dark(#2b2520,#eee6da);--mut:light-dark(#665a4f,#b8ab9c);
 --rule:light-dark(#e2d6c7,#38312b);--soft:light-dark(#eee5d9,#25211d);--sand:#d7c1a9;
 --acc:light-dark(#8a6448,#d7c1a9);--ok:#6f8a5a;--mid:#c9a35b;--bad:#b4553f;
---serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;--sans:"Jost",system-ui,sans-serif}
+--serif:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:var(--serif)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11" 1,"ss01" 1}
 .ctr b,.leg .pc,.sumg div b:first-child,.f,h1,h2{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
-b,strong{font-weight:500}
+b,strong{font-weight:600}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 a{color:inherit}
 /* announcement bar + nav */
-.ann{background:var(--sand);color:#2b2520;text-align:center;font:400 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 16px}
+.ann{background:var(--sand);color:#2b2520;text-align:center;font:500 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:9px 16px}
 .site{border-bottom:1px solid var(--rule)}
 .site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.brand{font:500 22px/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.brand small{font:400 10px var(--sans);letter-spacing:.18em;color:var(--mut);margin-left:10px}
+.brand{font:700 19px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand small{font:500 12px var(--sans);letter-spacing:.08em;color:var(--mut);margin-left:10px}
 .site ul{list-style:none;margin:0;padding:0;display:flex;gap:clamp(14px,3vw,32px)}
-.site ul a{font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:12px 0;display:inline-block;border-bottom:1px solid transparent}
+.site ul a{font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:12px 0;display:inline-block;border-bottom:1px solid transparent}
 .site ul a:hover{border-bottom-color:currentColor}
 /* hero */
 header.wrap{padding-top:clamp(36px,6vw,84px);padding-bottom:8px}
-.eyebrow{font:400 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:0 0 16px}
-h1{font:400 clamp(38px,5.6vw,68px)/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 18px;text-wrap:balance;max-width:16ch}
+.eyebrow{font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 16px}
+h1{font:600 clamp(34px,4.8vw,56px)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance;max-width:16ch}
 .lead{color:var(--mut);max-width:60ch;margin:0;font-size:17px}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:28px 0 0;min-height:44px}
-.crumb button,.crumb a.bk,.pn a{font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);border-radius:0;padding:13px 22px;min-height:44px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.crumb button,.crumb a.bk,.pn a{font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);border-radius:0;padding:13px 22px;min-height:44px;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
 .crumb button:hover,.crumb a.bk:hover,.pn a:hover{background:var(--ink);color:var(--bg)}
 .crumb button:focus-visible,.leg button:focus-visible,path:focus-visible,a:focus-visible{outline:1px solid var(--acc);outline-offset:3px}
-.crumb span{color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.crumb span{color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:24px 0 56px;border-bottom:1px solid var(--rule)}
 .fig{position:relative;aspect-ratio:1/1;max-height:560px;width:100%;margin:0 auto}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:0 30%}
-.ctr b{display:block;font:200 clamp(40px,7vw,68px)/1 var(--sans);letter-spacing:-.02em}
-.ctr small{display:block;color:var(--mut);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:10px;line-height:1.5}
+.ctr b{display:block;font:600 clamp(36px,6vw,58px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ctr small{display:block;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;line-height:1.5}
 path.sl{cursor:pointer;stroke:var(--bg);stroke-width:2.5;transition:opacity .3s,transform .3s}
 .dim path.sl{opacity:.3}
 .dim path.sl.on{opacity:1}
-svg text{font:400 13px "Jost",sans-serif;fill:#fff;pointer-events:none}
+svg text{font:600 13px "Inter",sans-serif;fill:#fff;pointer-events:none}
 .enter{animation:in .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes in{from{opacity:0;transform:scale(.94) rotate(-6deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.enter{animation:none}path.sl{transition:none}}
-.leg h2{font:400 30px/1.1 var(--serif);margin:0 0 6px}
+.leg h2{font:600 24px/1.2 var(--serif);letter-spacing:-.015em;margin:0 0 6px}
 .leg p{margin:0 0 18px;color:var(--mut);font-size:15px}
 .leg ol{list-style:none;margin:0;padding:0}
 .leg li{border-top:1px solid var(--rule)}
@@ -73,17 +73,17 @@ svg text{font:400 13px "Jost",sans-serif;fill:#fff;pointer-events:none}
 .leg .nm{line-height:1.35;font-weight:400}
 .leg .bar{display:block;height:2px;margin-top:7px;background:var(--rule)}
 .leg .bar i{display:block;height:100%}
-.leg .pc{font:300 17px var(--sans);white-space:nowrap}
+.leg .pc{font:600 16px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
 .leg.static button{cursor:default}
 section.det{padding:56px 0 16px}
-section.det h2{font:400 clamp(28px,3.4vw,40px)/1.1 var(--serif);margin:0 0 8px}
+section.det h2{font:600 clamp(24px,2.8vw,32px)/1.2 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
 section.det>p{color:var(--mut);margin:0 0 24px;max-width:70ch}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{font-weight:400;color:var(--mut);text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--ink)}
+th{font-weight:400;color:var(--mut);text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px;border-bottom:1px solid var(--ink)}
 td{padding:14px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
-.cf{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;white-space:nowrap;border:1px solid currentColor}
+.cf{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;white-space:nowrap;border:1px solid currentColor}
 .cf.Alta{color:var(--ok)}
 .cf.Média{color:light-dark(#9a7a34,var(--mid))}
 .cf.Baixa{color:var(--bad)}
@@ -101,7 +101,7 @@ body.v-les #les{display:block}
 .chip{font-size:13px;padding:5px 12px;background:var(--soft);white-space:nowrap}
 .chip b{font-weight:500}
 .les .why0{color:var(--mut);margin:10px 0 0}
-.les h2{font:400 clamp(28px,3.2vw,36px)/1.15 var(--serif);margin:48px 0 12px}
+.les h2{font:600 clamp(23px,2.6vw,28px)/1.25 var(--serif);letter-spacing:-.015em;margin:48px 0 12px}
 .les p,.les li{font-size:17px;max-width:70ch}
 .les ul{padding-left:1.2em}
 .les li{margin:5px 0}
@@ -110,13 +110,13 @@ mark{background:linear-gradient(transparent 55%,light-dark(#e8d6bf,#5a4632) 55%)
 .hot{background:color-mix(in srgb,var(--pc) 13%,var(--bg));border-left:2px solid var(--pc)}
 .trap{background:color-mix(in srgb,var(--bad) 11%,var(--bg));border-left:2px solid var(--bad)}
 .box{background:var(--soft)}
-.tag{display:inline-block;font-size:10px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;margin-bottom:8px;background:var(--bg)}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;margin-bottom:8px;background:var(--bg)}
 .hot p,.trap p{margin:4px 0}
-.f{font:500 21px/1.5 var(--serif);background:var(--soft);padding:16px 20px;margin:18px 0;overflow-x:auto;white-space:nowrap}
-.f small{display:block;font:300 14px var(--sans);color:var(--mut);white-space:normal}
+.f{font:500 18px/1.6 var(--serif);background:var(--soft);padding:16px 20px;margin:18px 0;overflow-x:auto;white-space:nowrap}
+.f small{display:block;font:400 14px var(--sans);color:var(--mut);white-space:normal}
 figure{margin:26px 0}
 .svgw{background:var(--soft);padding:16px}
-.svgw svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;font-family:"Jost",sans-serif}
+.svgw svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;font-family:"Inter",sans-serif}
 .svgw .ax{stroke:var(--ink);stroke-width:1.4;fill:none}
 .svgw .c1{stroke:var(--pc);stroke-width:3;fill:none}
 .svgw .c2{stroke:var(--bad);stroke-width:3;fill:none}
@@ -124,14 +124,14 @@ figure{margin:26px 0}
 .svgw .fl1{fill:color-mix(in srgb,var(--pc) 22%,transparent)}
 .svgw text{fill:var(--ink);font-size:14px}
 .svgw text.m{fill:var(--mut);font-size:13px}
-figcaption{color:var(--mut);font-size:13px;margin-top:10px;font-style:italic}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px}
 .steps{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:20px 0}
 .steps div{flex:1 1 140px;background:var(--soft);padding:14px 16px;font-size:15px;line-height:1.4;position:relative}
-.steps div b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:400;margin-bottom:4px}
+.steps div b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:400;margin-bottom:4px}
 .steps i{align-self:center;font-style:normal;color:var(--mut);font-size:18px}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}
 .cmp>div{border:1px solid var(--rule);padding:18px 20px}
-.cmp h3{margin:0 0 8px;font:500 22px/1.2 var(--serif)}
+.cmp h3{margin:0 0 8px;font:600 18px/1.3 var(--serif)}
 .cmp ul{margin:0;padding-left:1.1em}
 .cmp li{font-size:15px}
 .les table{font-size:15px;margin:18px 0}
@@ -146,20 +146,20 @@ figcaption{color:var(--mut);font-size:13px;margin-top:10px;font-style:italic}
 .qz.done .ex{display:block}
 .card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;text-decoration:none;color:#fff;background:var(--pc);padding:28px 30px;margin:52px 0 18px;transition:filter .2s}
 .card.lt{color:#2b2520}
-.card b{display:block;font:400 30px/1.1 var(--serif);margin-bottom:4px}
+.card b{display:block;font:600 24px/1.2 var(--serif);letter-spacing:-.015em;margin-bottom:4px}
 .card span{font-size:14px;opacity:.9}
 .card em{font-style:normal;font-size:26px}
 .card:hover{filter:brightness(1.06)}
 .pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:8px 0 0}
 .sumg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}
 .sumg div{background:var(--soft);padding:18px 20px;font-size:16px;line-height:1.5}
-.sumg div b:first-child{display:block;font:200 28px/1 var(--sans);color:var(--acc);margin-bottom:8px}
+.sumg div b:first-child{display:block;font:600 22px/1 var(--sans);color:var(--acc);margin-bottom:8px}
 .prep{padding:40px 0;color:var(--mut)}
 footer{margin-top:40px;background:var(--soft);padding:44px 0 56px;color:var(--mut);font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
 footer .brand{display:block;margin-bottom:14px;color:var(--ink)}
 footer p{max-width:72ch}
-footer a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:15px 26px;white-space:nowrap}
+footer a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:15px 26px;white-space:nowrap}
 footer a.btn:hover{background:var(--acc)}
 /* tablet: figura em cima, legenda embaixo */
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);gap:28px}.fig{max-width:460px}.leg h2{font-size:28px}
@@ -169,17 +169,17 @@ footer a.btn:hover{background:var(--acc)}
 @media(hover:none){.qz li{min-height:44px;display:list-item;padding:10px 12px}.site ul a{padding:14px 0}}
 /* celular */
 @media(max-width:600px){
- .ann{font-size:10px;letter-spacing:.1em;padding:8px 12px}
+ .ann{font-size:11px;letter-spacing:.06em;padding:8px 12px}
  .site .wrap{flex-wrap:nowrap;min-height:58px;gap:12px}
  .brand{font-size:18px;letter-spacing:.18em}.brand small,.lg{display:none}
- .site ul{gap:18px}.site ul a{font-size:11px;letter-spacing:.12em}
- h1{font-size:clamp(34px,10vw,44px)}.lead{font-size:16px}
- .crumb{gap:8px 12px;margin-top:22px}.crumb button,.crumb a.bk,.pn a{padding:12px 16px;letter-spacing:.12em}
+ .site ul{gap:18px}.site ul a{font-size:12px;letter-spacing:.08em}
+ h1{font-size:clamp(30px,8.5vw,38px)}.lead{font-size:16px}
+ .crumb{gap:8px 12px;margin-top:22px}.crumb button,.crumb a.bk,.pn a{padding:12px 16px;letter-spacing:.06em}
  .main{padding-bottom:40px}.fig{max-width:340px}
  section.det{padding-top:40px}
  .les p,.les li{font-size:16px}
  .hot,.trap,.box,.qz{padding:16px}.f{font-size:19px;padding:14px 16px}
- .card{padding:22px 20px;margin-top:40px}.card b{font-size:25px}
+ .card{padding:22px 20px;margin-top:40px}.card b{font-size:21px}
  .pn{flex-direction:column}.pn a{text-align:center}
  .steps i{display:none}.steps div{flex-basis:100%}
  footer{padding:36px 0 44px}footer a.btn{display:block;text-align:center}
@@ -187,7 +187,7 @@ footer a.btn:hover{background:var(--acc)}
  .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}
  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.25rem;text-align:start}
  .stack td.n{text-align:start}
- .stack td::before{content:attr(data-l);float:inline-start;width:6.75rem;margin-inline-start:-7.25rem;color:var(--mut);font-size:10px;letter-spacing:.12em;text-transform:uppercase;line-height:2;white-space:normal}
+ .stack td::before{content:attr(data-l);float:inline-start;width:6.75rem;margin-inline-start:-7.25rem;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:2;white-space:normal}
  .stack td:empty{display:none}}
 </style>
 </head>
