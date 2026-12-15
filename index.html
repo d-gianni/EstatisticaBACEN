@@ -24,6 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .ctr b,.leg .pc,.sumg div b:first-child,.f,h1,h2{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 b,strong{font-weight:500}
@@ -160,13 +161,39 @@ footer .brand{display:block;margin-bottom:14px;color:var(--ink)}
 footer p{max-width:72ch}
 footer a.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font:400 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:15px 26px;white-space:nowrap}
 footer a.btn:hover{background:var(--acc)}
-@media(max-width:700px){.main{grid-template-columns:minmax(0,1fr)}.fig{max-width:440px}footer .wrap{grid-template-columns:minmax(0,1fr)}.brand small{display:none}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.stack td.why{display:block;text-align:left}.stack td.why::before{display:block}}
+/* tablet: figura em cima, legenda embaixo */
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);gap:28px}.fig{max-width:460px}.leg h2{font-size:28px}
+ footer .wrap{grid-template-columns:minmax(0,1fr)}.les{max-width:none}}
+@media(min-width:601px) and (max-width:900px){.leg ol{columns:2;column-gap:32px}.leg li{break-inside:avoid}.leg li:nth-child(odd):last-child{border-bottom:1px solid var(--rule)}}
+/* toque: alvos maiores */
+@media(hover:none){.qz li{min-height:44px;display:list-item;padding:10px 12px}.site ul a{padding:14px 0}}
+/* celular */
+@media(max-width:600px){
+ .ann{font-size:10px;letter-spacing:.1em;padding:8px 12px}
+ .site .wrap{flex-wrap:nowrap;min-height:58px;gap:12px}
+ .brand{font-size:18px;letter-spacing:.18em}.brand small,.lg{display:none}
+ .site ul{gap:18px}.site ul a{font-size:11px;letter-spacing:.12em}
+ h1{font-size:clamp(34px,10vw,44px)}.lead{font-size:16px}
+ .crumb{gap:8px 12px;margin-top:22px}.crumb button,.crumb a.bk,.pn a{padding:12px 16px;letter-spacing:.12em}
+ .main{padding-bottom:40px}.fig{max-width:340px}
+ section.det{padding-top:40px}
+ .les p,.les li{font-size:16px}
+ .hot,.trap,.box,.qz{padding:16px}.f{font-size:19px;padding:14px 16px}
+ .card{padding:22px 20px;margin-top:40px}.card b{font-size:25px}
+ .pn{flex-direction:column}.pn a{text-align:center}
+ .steps i{display:none}.steps div{flex-basis:100%}
+ footer{padding:36px 0 44px}footer a.btn{display:block;text-align:center}
+ table{font-size:14px}th,td{padding:7px 5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.25rem;text-align:start}
+ .stack td.n{text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:6.75rem;margin-inline-start:-7.25rem;color:var(--mut);font-size:10px;letter-spacing:.12em;text-transform:uppercase;line-height:2;white-space:normal}
+ .stack td:empty{display:none}}
 </style>
 </head>
 <body>
 <div class="ann">Projeção FGV · edital previsto até 30/12/2026</div>
-<div class="site"><div class="wrap"><a class="brand" href="#">BACEN<small>Auditor · Área 2</small></a><ul><li><a href="#">Matérias</a></li><li><a href="https://claude.ai/artifact/EhvbcCXjdfzbrz1tQqtwWW">Análise completa</a></li></ul></div></div>
+<div class="site"><div class="wrap"><a class="brand" href="#">BACEN<small>Auditor · Área 2</small></a><ul><li><a href="#">Matérias</a></li><li><a href="https://claude.ai/artifact/EhvbcCXjdfzbrz1tQqtwWW">Análise<span class="lg"> completa</span></a></li></ul></div></div>
 <header class="wrap">
   <p class="eyebrow">Economia e Finanças · Banca FGV</p>
   <h1 id="ttl">Onde estão os pontos da prova BACEN pela FGV</h1>
