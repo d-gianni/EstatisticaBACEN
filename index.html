@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,400&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#d7c1a9">
+<meta name="color-scheme" content="light only">
 <style>
 /* VOICE calm, warm and unhurried: a study journal you want to open
    IDEA editorial quiet-luxury: cream paper, sand tones, serif display, tiny tracked capitals
@@ -16,12 +17,13 @@
    COLOUR cream paper / warm ink, sand accent (#D7C1A9), ten earthy category hues; subtopics are tints of their parent
    TYPE Inter throughout, chosen for reading: open shapes, tall x-height, clear figures
    LAYOUT announcement bar, wordmark nav, editorial title; donut left, ranked legend right; detail table below */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f6f1ea,#1b1815);--ink:light-dark(#2b2520,#eee6da);--mut:light-dark(#665a4f,#b8ab9c);
 --rule:light-dark(#e2d6c7,#38312b);--soft:light-dark(#eee5d9,#25211d);--sand:#d7c1a9;
 --acc:light-dark(#8a6448,#d7c1a9);--ok:#6f8a5a;--mid:#c9a35b;--bad:#b4553f;
 --serif:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:var(--serif)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* sempre o tema claro, em qualquer aparelho ou modo escuro do sistema */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
